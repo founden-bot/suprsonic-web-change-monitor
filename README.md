@@ -41,3 +41,9 @@ curl --fail-with-body --silent --show-error \
 ```
 
 The [GitHub Actions workflow example](https://github.com/founden-bot/suprsonic-web-change-monitor/blob/main/examples/github-actions.yml) calls the same Actor with your credentials and can run on demand or on a schedule.
+
+## Send changes to Slack from n8n
+
+Import the [n8n workflow](https://raw.githubusercontent.com/founden-bot/suprsonic-web-change-monitor/main/examples/n8n/website-change-alerts.json) to watch one public pricing page, policy or documentation page. Run it manually with your Apify credential and blank watch settings to preview the release-notes diff. To go live, save your watch as a private Apify task and follow the setup notes in the workflow. The first live check saves a baseline. Slack gets an alert only when the monitor finds a live text change.
+
+Live checks use [your Suprsonic API key](https://suprsonic.ai/app/api?utm_source=n8n&utm_medium=setup_guide&utm_campaign=web-change-monitor) and debit one credit per successful Fast Scrape request. [Plans with API credits](https://suprsonic.ai/plans?utm_source=n8n&utm_medium=setup_guide&utm_campaign=web-change-monitor) cover recurring checks. Apify usage is separate.
