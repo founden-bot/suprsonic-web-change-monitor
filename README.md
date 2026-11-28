@@ -1,2 +1,43 @@
-# suprsonic-web-change-monitor
-Watch public vendor release notes and policy pages with Suprsonic and Apify.
+# Website Change Monitor for Release Notes and Policies
+
+Watch a vendor's public release notes, pricing page or policy. Each run compares the page with the last successful check and shows the exact lines added and removed. Use it to catch changes such as an earlier API retirement date or a new feature you can adopt.
+
+## Try a sample release-note change
+
+Run the [release notes sample](https://apify.com/suprsonic/web-change-monitor/examples/release-notes-change) or select **Try a release-notes sample** in the Actor. It compares two illustrative notices, so you can see a change in one run. The result shows that API v1's support end moved from June 30 to March 31 and webhook retries were added. The sample uses zero Suprsonic credits. Apify platform usage still applies.
+
+## Watch a live page
+
+1. [Create or copy a Suprsonic API key](https://suprsonic.ai/app/api?utm_source=apify&utm_medium=example&utm_campaign=web-change-monitor). If you open a new account, confirm your email to use its welcome credits.
+2. Open the [Actor](https://apify.com/suprsonic/web-change-monitor), select **Monitor a live page**, and enter a public HTTPS URL, a monitor name, and your key in the encrypted **Suprsonic API key** field.
+3. Run it once to save a baseline. After the page changes, run it again with the same URL and monitor name to see the updated lines. Apify keeps the baseline in your account.
+4. Save your settings as a private [Actor task](https://docs.apify.com/actors/running/tasks), then add it to [Schedules](https://docs.apify.com/actors/running/schedules). Daily is a starting point for release notes and policies. Choose an interval allowed by the source. Review the task's run history for failed or missed checks.
+
+Live checks use Suprsonic Fast Scrape, currently **one credit per successful API request**, on the account that owns the key. Failed Suprsonic requests are free. Apify bills its own platform usage separately. [Choose a plan with API credits](https://suprsonic.ai/plans?utm_source=apify&utm_medium=example&utm_campaign=web-change-monitor) for ongoing production checks and keep using the same key.
+
+## Read the result
+
+| Status | What happened |
+| --- | --- |
+| `baseline` | The first successful check saved the initial text. |
+| `unchanged` | The text matched the last successful check. |
+| `changed` | `addedText` and `removedText` show changes. `changeId` can deduplicate notifications. |
+| `error` | The check failed. The previous baseline remains available. |
+
+Every live result has a check time and source URL. A successful API response includes the credit charge and request ID. Diffs show up to 8,000 characters in each direction. For automation, send rows with `status: "changed"` to your alerting workflow.
+
+Choose a source that allows automated public reads and storage. The monitor checks robots.txt and access to the public page first. It is designed for server-rendered text and text files. Use a source's public feed when available. For content you have permission to monitor, keep any live task and its results private.
+
+## Run the sample from the API
+
+Set `APIFY_TOKEN` in your shell and call the Actor. This sample does not require a Suprsonic key.
+
+```sh
+curl --fail-with-body --silent --show-error \
+  -X POST 'https://api.apify.com/v2/acts/suprsonic~web-change-monitor/run-sync-get-dataset-items' \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H 'Content-Type: application/json' \
+  --data '{"mode":"sample"}'
+```
+
+The [GitHub Actions workflow example](https://github.com/founden-bot/suprsonic-web-change-monitor/blob/main/examples/github-actions.yml) calls the same Actor with your credentials and can run on demand or on a schedule.

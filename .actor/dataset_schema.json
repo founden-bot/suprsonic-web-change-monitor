@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Page check",
+      "transformation": {
+        "fields": ["status", "url", "checkedAt", "previousCheckedAt", "summary", "addedText", "removedText", "creditsUsed", "requestId"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": { "label": "Status", "format": "text" },
+          "url": { "label": "Page", "format": "link" },
+          "checkedAt": { "label": "Checked at", "format": "text" },
+          "previousCheckedAt": { "label": "Previous check", "format": "text" },
+          "summary": { "label": "Result", "format": "text" },
+          "addedText": { "label": "Added", "format": "text" },
+          "removedText": { "label": "Removed", "format": "text" },
+          "creditsUsed": { "label": "Suprsonic credits", "format": "number" },
+          "requestId": { "label": "API request ID", "format": "text" }
+        }
+      }
+    }
+  }
+}

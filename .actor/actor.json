@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "web-change-monitor",
+  "title": "Website Change Monitor for Release Notes and Policies",
+  "description": "Watch a public page on a schedule and get the exact text added or removed. Follow vendor release notes, pricing and policy pages using your own Suprsonic API key.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultMemoryMbytes": 256
+}

@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Page check output",
+  "description": "The check status and exact added and removed text, with the previous check time and credit charge.",
+  "properties": {
+    "changes": {
+      "type": "string",
+      "title": "Page check",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

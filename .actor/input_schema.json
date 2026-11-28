@@ -1,0 +1,37 @@
+{
+  "title": "Public web change monitor",
+  "description": "Compare one public page to its last successful check, or try a sample release-note change.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "description": "Try the bundled sample, or monitor a live page using your own Suprsonic key.",
+      "type": "string",
+      "editor": "select",
+      "enum": ["sample", "monitor"],
+      "enumTitles": ["Try a release-notes sample", "Monitor a live page"],
+      "default": "sample"
+    },
+    "url": {
+      "title": "Public page URL",
+      "description": "A public HTTPS page that permits automated reads. Use the same URL on each run.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "description": "Keep this name to reuse the baseline. Enter a different name to start a separate history.",
+      "type": "string",
+      "editor": "textfield",
+      "default": "default"
+    },
+    "suprsonicApiKey": {
+      "title": "Suprsonic API key",
+      "description": "Your own API key, used only for live checks. Apify encrypts this input.",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  }
+}

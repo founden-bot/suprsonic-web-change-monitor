@@ -1,0 +1,40 @@
+name: Check a public page for changes
+
+on:
+  workflow_dispatch:
+  # Enable a schedule once you have made a successful manual run.
+  # schedule:
+  #   - cron: '30 8 * * *'
+
+concurrency:
+  group: suprsonic-public-page-monitor
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check the page through Apify
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}
+          MONITOR_URL: ${{ vars.MONITOR_URL }}
+        run: |
+          set -euo pipefail
+          : "${APIFY_TOKEN:?Set the APIFY_TOKEN secret}"
+          : "${SUPRSONIC_API_KEY:?Set the SUPRSONIC_API_KEY secret}"
+          : "${MONITOR_URL:?Set the MONITOR_URL repository variable}"
+          jq -n '{mode:"monitor",url:env.MONITOR_URL,monitorName:"github-release-watch",suprsonicApiKey:env.SUPRSONIC_API_KEY}' |
+            curl --fail --silent --show-error --max-time 160 \
+              -X POST 'https://api.apify.com/v2/acts/suprsonic~web-change-monitor/run-sync-get-dataset-items?timeout=120' \
+              -H "Authorization: Bearer $APIFY_TOKEN" -H 'Content-Type: application/json' --data-binary @- \
+              > "$RUNNER_TEMP/monitor-output.json"
+          jq -e 'length == 1 and all(.[]; .status == "baseline" or .status == "unchanged" or .status == "changed")' \
+            "$RUNNER_TEMP/monitor-output.json" >/dev/null
+          jq -r '.[] | "Status: \(.status)\nSummary: \(.summary)\nCredits: \(.creditsUsed)"' \
+            "$RUNNER_TEMP/monitor-output.json" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.[] | select(.status == "changed") | "\nAdded:\n\(.addedText)\n\nRemoved:\n\(.removedText)"' \
+            "$RUNNER_TEMP/monitor-output.json" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
