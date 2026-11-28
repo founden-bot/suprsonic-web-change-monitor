@@ -1,0 +1,5 @@
+# Example vendor pricing
+
+Starter: $12 per month.
+Team: $39 per month.
+Annual billing discount: 15%.

@@ -1,6 +1,6 @@
 {
   "title": "Public web change monitor",
-  "description": "Compare one public page to its last successful check, or try a sample release-note change.",
+  "description": "Compare one public page to its last successful check, or try a sample release-note or pricing change.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -9,8 +9,8 @@
       "description": "Try the bundled sample, or monitor a live page using your own Suprsonic key.",
       "type": "string",
       "editor": "select",
-      "enum": ["sample", "monitor"],
-      "enumTitles": ["Try a release-notes sample", "Monitor a live page"],
+      "enum": ["sample", "sample-pricing", "monitor"],
+      "enumTitles": ["Try a release-notes sample", "Try a competitor-pricing sample", "Monitor a live page"],
       "default": "sample"
     },
     "url": {

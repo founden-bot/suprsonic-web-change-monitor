@@ -10,17 +10,19 @@ function newestFirstKey(checkedAt) {
 
 await Actor.main(async () => {
     const input = await Actor.getInput() ?? {};
-    if ((input.mode ?? 'sample') === 'sample') {
-        const load = async (version) => documentText(await readFile(new URL(`../examples/release-notes-${version}.txt`, import.meta.url), 'utf8'));
+    const mode = input.mode ?? 'sample';
+    if (mode === 'sample' || mode === 'sample-pricing') {
+        const sample = mode === 'sample-pricing' ? 'pricing' : 'release-notes';
+        const load = async (version) => documentText(await readFile(new URL(`../examples/${sample}-${version}.txt`, import.meta.url), 'utf8'));
         const current = { checkedAt: new Date().toISOString(), creditsUsed: 0, requestId: null, text: await load('after') };
-        const example = pageCheck(current, { checkedAt: null, text: await load('before') });
-        await Actor.pushData({ ...example, source: 'sample', changeId: null });
+        const diff = pageCheck(current, { checkedAt: null, text: await load('before') });
+        await Actor.pushData({ ...diff, source: 'sample', changeId: null });
         return;
     }
 
     let url;
     try {
-        if (input.mode !== 'monitor') throw new Error('Choose the sample or live monitor mode.');
+        if (mode !== 'monitor') throw new Error('Choose a sample or live monitor mode.');
         const key = typeof input.suprsonicApiKey === 'string' ? input.suprsonicApiKey.trim() : '';
         if (!key.startsWith('omk_')) throw new Error('Add your own Suprsonic API key before monitoring a live page.');
         const monitorName = String(input.monitorName ?? 'default').trim().toLowerCase();

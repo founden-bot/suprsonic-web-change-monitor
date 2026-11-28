@@ -6,6 +6,8 @@ Watch a vendor's public release notes, pricing page or policy. Each run compares
 
 Run the [release notes sample](https://apify.com/suprsonic/web-change-monitor/examples/release-notes-change) or select **Try a release-notes sample** in the Actor. It compares two illustrative notices, so you can see a change in one run. The result shows that API v1's support end moved from June 30 to March 31 and webhook retries were added. The sample uses zero Suprsonic credits. Apify platform usage still applies.
 
+Run the [competitor pricing sample](https://apify.com/suprsonic/web-change-monitor/examples/competitor-pricing-change) to see a fictional Team plan rise from $29 to $39 per month and its annual discount fall from 20% to 15%. The saved result shows the old and new lines. This sample also uses zero Suprsonic credits. [Get a key for live pricing checks](https://suprsonic.ai/app/api?utm_source=apify&utm_medium=pricing_example&utm_campaign=web-change-monitor) when you have a public page to watch.
+
 ## Watch a live page
 
 1. [Create or copy a Suprsonic API key](https://suprsonic.ai/app/api?utm_source=apify&utm_medium=example&utm_campaign=web-change-monitor). If you open a new account, confirm your email to use its welcome credits.
