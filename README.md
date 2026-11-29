@@ -10,6 +10,8 @@ Run the [competitor pricing sample](https://apify.com/suprsonic/web-change-monit
 
 ## Watch a live page
 
+The [step-by-step guide](https://suprsonic.ai/articles/get-alerted-when-an-api-changelog-changes?utm_source=apify&utm_medium=readme&utm_campaign=web-change-monitor) explains which pages to watch, what a check costs and where this approach stops working.
+
 1. [Create or copy a Suprsonic API key](https://suprsonic.ai/app/api?utm_source=apify&utm_medium=example&utm_campaign=web-change-monitor). If you open a new account, confirm your email to use its welcome credits.
 2. Open the [Actor](https://apify.com/suprsonic/web-change-monitor), select **Monitor a live page**, and enter a public HTTPS URL, a monitor name, and your key in the encrypted **Suprsonic API key** field.
 3. Run it once to save a baseline. After the page changes, run it again with the same URL and monitor name to see the updated lines. Apify keeps the baseline in your account.
