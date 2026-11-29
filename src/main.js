@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { Actor } from 'apify';
 import { permittedPage, publicHttpsUrl } from './access.js';
+import { runtimeEvidence } from './evidence.js';
 import { documentText, fingerprint, pageCheck, scrapePage } from './monitor.js';
 
 function newestFirstKey(checkedAt) {
@@ -30,7 +31,6 @@ await Actor.main(async () => {
         url = publicHttpsUrl(input.url).href;
         const source = await permittedPage(url);
         const checkedAt = new Date().toISOString();
-        const current = { ...await scrapePage(source.href, key), checkedAt, url: source.href };
 
         // One named store per watch in the caller's Apify account. Newest keys sort first and writes never
         // replace another run's observation. Overlapping runs can emit the same changeId for the same change.
@@ -41,13 +41,16 @@ await Actor.main(async () => {
         const { items } = await records.listKeys({ prefix: 'snapshot-', limit: 8 });
         const previousKey = items.find((item) => item.key > snapshotKey)?.key;
         const previous = previousKey ? await store.getValue(previousKey) : null;
+        const evidence = runtimeEvidence(process.env, store.id, previous?.requestId);
+        const current = { ...await scrapePage(source.href, key, fetch, evidence?.headers), checkedAt, url: source.href };
         const result = pageCheck(current, previous);
         await Actor.pushData({ ...result, source: 'live', monitorName });
-        await store.setValue(snapshotKey, { checkedAt, text: current.text });
+        await store.setValue(snapshotKey, { checkedAt, text: current.text, requestId: current.requestId ?? null });
 
         // Prune only older keys this run actually read. Keep the newest previous observation as well.
         const oldKeys = items.filter((item) => item.key > snapshotKey).slice(1);
         for (const { key: oldKey } of oldKeys) await store.setValue(oldKey, null);
+        await evidence?.complete(current.requestId);
     } catch (error) {
         const summary = error instanceof Error ? error.message : 'The monitor stopped before saving a result.';
         await Actor.pushData({ status: 'error', source: 'live', url, checkedAt: new Date().toISOString(), summary });
