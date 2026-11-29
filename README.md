@@ -13,7 +13,8 @@ Run the [competitor pricing sample](https://apify.com/suprsonic/web-change-monit
 1. [Create or copy a Suprsonic API key](https://suprsonic.ai/app/api?utm_source=apify&utm_medium=example&utm_campaign=web-change-monitor). If you open a new account, confirm your email to use its welcome credits.
 2. Open the [Actor](https://apify.com/suprsonic/web-change-monitor), select **Monitor a live page**, and enter a public HTTPS URL, a monitor name, and your key in the encrypted **Suprsonic API key** field.
 3. Run it once to save a baseline. After the page changes, run it again with the same URL and monitor name to see the updated lines. Apify keeps the baseline in your account.
-4. Save your settings as a private [Actor task](https://docs.apify.com/actors/running/tasks), then add it to [Schedules](https://docs.apify.com/actors/running/schedules). Daily is a starting point for release notes and policies. Choose an interval allowed by the source. Review the task's run history for failed or missed checks.
+4. Save your settings as a private [Actor task](https://docs.apify.com/actors/running/tasks), then add it to [Schedules](https://docs.apify.com/actors/running/schedules). Daily is a starting point for release notes and policies. Choose an interval allowed by the source.
+5. Open the task's **Runs** tab after the first scheduled check. Open its result and look for **API request ID** and **Suprsonic credits**. An `unchanged` result confirms that the check ran and the page matched the baseline.
 
 Live checks use Suprsonic Fast Scrape, currently **one credit per successful API request**, on the account that owns the key. Failed Suprsonic requests are free. Apify bills its own platform usage separately. [Choose a plan with API credits](https://suprsonic.ai/plans?utm_source=apify&utm_medium=example&utm_campaign=web-change-monitor) for ongoing production checks and keep using the same key.
 
