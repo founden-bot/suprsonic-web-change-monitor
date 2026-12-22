@@ -1,0 +1,57 @@
+name: Page monitor
+on:
+  schedule:
+    - cron: "17 6 * * *" # every day at 06:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: page-monitor
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare each page with its last copy
+        env:
+          SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          # One page per line: a name without spaces, then its address.
+          PAGES: |
+            stripe-changelog https://docs.stripe.com/changelog
+            maps-pricing https://developers.google.com/maps/billing-and-pricing/pricing
+        run: |
+          mkdir -p snapshots
+          failed=0
+          while read -r name url; do
+            [ -n "$name" ] || continue
+            curl -sS --max-time 60 https://suprsonic.ai/v1/scrape \
+              -H "Authorization: Bearer $SUPRSONIC_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d "$(jq -n --arg url "$url" '{url: $url, mode: "fast"}')" > answer.json
+            if ! jq -er 'select(.success) | .data.content | select(length > 0)' answer.json > new.md; then
+              echo "::error::$name was not checked: $(jq -c '.error // .' answer.json | head -c 500)"
+              failed=1
+              continue
+            fi
+            if [ ! -f "snapshots/$name.md" ]; then
+              echo "$name: baseline saved"
+            elif diff -U0 "snapshots/$name.md" new.md > change.diff; then
+              echo "$name: unchanged"
+            else
+              { echo "$url"; echo; echo '~~~diff'; head -c 8000 change.diff; echo; echo '~~~'; } > issue.md
+              if ! gh issue create --title "$name changed" --body-file issue.md; then
+                failed=1
+                continue
+              fi
+            fi
+            mv new.md "snapshots/$name.md"
+          done <<< "$PAGES"
+          git add snapshots
+          if ! git diff --cached --quiet; then
+            git config user.name "page-monitor"
+            git config user.email "page-monitor@users.noreply.github.com"
+            git commit -qm "Page snapshots"
+            git push
+          fi
+          exit $failed

@@ -1,4 +1,0 @@
-# Example vendor release notes
-
-API version 1 remains supported until June 30.
-Export jobs run once daily.

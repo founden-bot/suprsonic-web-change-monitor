@@ -1,5 +1,0 @@
-# Example vendor release notes
-
-API version 1 remains supported until March 31.
-Export jobs run once daily.
-Webhook delivery retries are now available for failed exports.
