@@ -26,7 +26,7 @@ The [step-by-step guide](https://suprsonic.ai/articles/get-alerted-when-an-api-c
 
 ## What it costs
 
-Each successful check uses one Fast Scrape credit, and a failed check costs nothing. A daily check of one page is about 30 credits a month. [Plans and credit packs](https://suprsonic.ai/plans) start at $9 for 500 credits that never expire.
+Each successful check uses one Fast Scrape credit, and a failed check costs nothing. A daily check of one page is about 30 credits a month. [Plans and credit packs](https://suprsonic.ai/plans) start at $9 for 500 credits, valid for 12 months.
 
 A page that builds its content in the browser may return little text. For such a page, change `mode: "fast"` to `mode: "standard"`, which renders the page first and costs two credits.
 
